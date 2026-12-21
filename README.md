@@ -1,7 +1,7 @@
 # koronyaDev.github.io
 # 単語の本棚（WordShelf）
 
-iPhone・iPad向け単語帳アプリ「単語の本棚」の公式Webサイトです。
+iPhone・iPad向け単語帳アプリ「単語の本棚」のWebサイトです。
 
 ## 機能
 - 写真から単語カードを作成
