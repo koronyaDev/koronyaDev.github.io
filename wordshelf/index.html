@@ -9,21 +9,114 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="index.html"><img src="icon.png" width="40" height="40" alt="">単語の本棚</a><nav aria-label="メイン"><a href="index.html" aria-current="page">アプリ紹介</a><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a></nav></div></header>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" width="42" height="42" alt="">単語の本棚</a>
+    <nav aria-label="メイン">
+      <a href="index.html" aria-current="page">アプリ紹介</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシー</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<div class="hero"><div class="wrap split">
-<div class="copy"><p class="eyebrow">iPhone・iPad 用の単語帳アプリ</p>
-<h1>覚えたい言葉を、<br><span>自分の本棚に。</span></h1>
-<p class="lead">旅先で使いたいひと言も、資格の勉強で出会った用語も。写真やメモから単語カードを作って、今日の分だけ、すきま時間に復習できます。</p>
-<div class="links"><a class="button" href="#how">使い方を見る <b aria-hidden="true">↓</b></a><a href="support.html">よくある質問 <b aria-hidden="true">→</b></a></div></div>
-<figure><img src="shelf.png" alt="単語の本棚の画面。外国語と用語の単語帳が、リング付きのカードになって棚に並んでいる" width="517" height="1120"></figure>
-</div></div>
-<section class="wrap steps" id="how"><p class="eyebrow">単語の本棚の使い方</p><h2>カードを作って、覚えるまで。</h2>
-<div class="cards">
-<article><span>01</span><h3>写真から集める</h3><p>本棚の「＋」から単語帳を作り、右上のメニューからカードを追加します。写真は読み取りたい部分だけを切り取れます。手入力や、複数の語句のまとめ入力にも対応しています。</p></article>
-<article><span>02</span><h3>めくって練習する</h3><p>答えを思い出してから、タップして裏面を確認。順番をシャッフルしたり、表と裏を入れ替えたり、音声を聞いたりしながら練習できます。</p></article>
-<article><span>03</span><h3>翌日も思い出す</h3><p>出題数を決めて、4択の確認テストに挑戦。初めて正解したカードは翌日から復習できます。別々の日の復習で2回続けて正解すると「習得済み」になります。</p></article>
-</div>
-<p class="note">iOS 17・iPadOS 17以降に対応。翻訳やAIによる候補作成の利用条件は、端末、OS、言語によって異なります。<a href="support.html#generation">詳しい利用条件</a></p></section></main>
-<footer><div class="wrap bar"><span>© Koronya</span><div><a href="support.html#contact">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></div></div></footer>
-</body></html>
+  <div class="wrap hero">
+    <div class="intro">
+      <p class="label">iPhone・iPad 用の単語帳アプリ</p>
+      <h1>覚えたい言葉を、<br>自分の<span>本棚<svg viewBox="0 0 155 13" aria-hidden="true"><path d="M3 10Q58 -1 151 5Q99 4 33 11L40 8Z"/></svg></span>に。</h1>
+    </div>
+
+    <div class="sample">
+      <button class="demo" type="button" aria-describedby="word" disabled>
+        <span class="deck" aria-hidden="true">
+          <span class="face front">
+            <img src="deck.svg" width="680" height="490" alt="">
+            <span class="word" lang="en">bookshelf</span>
+          </span>
+          <span class="face back">
+            <img src="deck.svg" width="680" height="490" alt="">
+            <span class="word">本棚</span>
+          </span>
+        </span>
+        <span class="hint">
+          <svg viewBox="0 0 73 46" aria-hidden="true"><path d="M69 39C57 42 15 45 11 5M3 19 11 4Q15 10 24 15"/></svg>
+          <span>めくってみる</span>
+        </span>
+      </button>
+      <span class="visually-hidden" id="word" aria-live="polite" aria-atomic="true">表　bookshelf</span>
+      <img class="pencil" src="pencil.svg" alt="" width="360" height="88">
+    </div>
+
+    <div class="description">
+      <p><span>旅先で使いたいひと言も、</span><span>資格の勉強で出会った用語も。</span><span>写真やメモから単語カードを作って、</span><span>今日の分だけ、</span><span>すきま時間に復習できます。</span></p>
+      <div class="actions">
+        <a href="#how">使い方を見る<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a>
+        <a href="support.html">よくある質問<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap guide">
+      <div class="guide-title">
+        <p class="label">単語の本棚の使い方</p>
+        <h2 id="how-title">カードを作って、<wbr>覚えるまで。</h2>
+      </div>
+      <figure class="screen">
+        <img src="shelf.png" alt="単語の本棚の画面。外国語と用語の単語帳が、リング付きのカードになって棚に並んでいる" width="517" height="1120">
+      </figure>
+      <ol class="steps" role="list">
+        <li>
+          <span aria-hidden="true">01</span>
+          <div>
+            <h3>写真から集める</h3>
+            <p>本棚の「＋」から単語帳を作り、右上のメニューからカードを追加します。写真は読み取りたい部分だけを切り取れます。手入力や、複数の語句のまとめ入力にも対応しています。</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">02</span>
+          <div>
+            <h3>めくって練習する</h3>
+            <p>答えを思い出してから、タップして裏面を確認。順番をシャッフルしたり、表と裏を入れ替えたり、音声を聞いたりしながら練習できます。</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">03</span>
+          <div>
+            <h3>翌日も思い出す</h3>
+            <p>出題数を決めて、4択の確認テストに挑戦。初めて正解したカードは翌日から復習できます。別々の日の復習で2回続けて正解すると「習得済み」になります。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <aside class="wrap conditions">
+    <h2>動作環境</h2>
+    <p>iOS 17・iPadOS 17以降に対応。翻訳やAIによる候補作成の利用条件は、端末、OS、言語によって異なります。<a href="support.html#generation">詳しい利用条件</a></p>
+  </aside>
+</main>
+
+<script>
+  const demo = document.querySelector(".demo");
+  const hint = demo.querySelector(".hint span");
+  const word = document.getElementById("word");
+  demo.disabled = false;
+  demo.addEventListener("click", () => {
+    const flipped = demo.classList.toggle("flipped");
+    hint.textContent = flipped ? "表に戻す" : "めくってみる";
+    word.textContent = flipped ? "裏　本棚" : "表　bookshelf";
+  });
+</script>
+
+<footer class="foot">
+  <div class="wrap">
+    <small>© Koronya</small>
+    <div>
+      <a href="support.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

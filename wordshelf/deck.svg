@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="490" viewBox="0 0 680 490" fill="none">
+  <defs>
+    <pattern id="hatch" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M1 0V6" stroke="#1b49b9" stroke-width="1"/>
+    </pattern>
+    <pattern id="grain" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+      <path d="M2 0V5" stroke="#123381" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+
+  <g transform="rotate(-9 340 240)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cover and cut edges of the stack -->
+    <path fill="#ced8eb" d="M103 372 624 129l11 18 2 280q0 18-19 19l-490 2q-14 0-20-13Z"/>
+    <g stroke="#142f70" stroke-width="2.7">
+      <path fill="#123493" d="m73 381 18 38q3 12 16 13l493 2q24 0 24-19l-2-274q0-10-8-16l-23-21Z"/>
+      <path fill="#2054d8" d="M91 123 592 106q13 0 20 12l8 22 1 266q1 18-19 19l-494 1q-16 0-21-13l-15-31Z"/>
+      <path fill="#fffef8" d="M72 378 86 405q3 12 16 12l494 1q16-1 16-16l-1-272-13-39Z"/>
+    </g>
+    <path fill="#d6e3fc" d="m74 382 12 22q4 10 15 10l494 1q14-1 14-13l-2-271-7-27-3 245Z"/>
+    <path fill="url(#hatch)" d="m89 393 510-33 1-240 10 16 1 267q0 13-18 14H98Z"/>
+    <g stroke="#294886" stroke-width="1.25">
+      <path d="m78 386 5 10q4 8 17 8l216 1m-220 5 340 1m-87-7 243 1q15 0 15-13l-1-154m-2 34 1 113q0 15-15 15l-169-1"/>
+      <path d="M118 397h52m155 1 77 1m-160 9h56m191 3h106q8 0 12-6m-28 8 15 1m14-67v33m-4-242 1 61"/>
+    </g>
+    <path fill="#f4f5ef" stroke="#223e7b" stroke-width="2" d="m71 370 6 17q3 11 16 12l496-3q14 0 14-14l-3-283Z"/>
+    <path fill="#fffef9" stroke="#152e65" stroke-width="2.7" d="M70 90q0-12 12-12l503-1q14 0 14 14l1 284q0 14-14 14l-502 1q-14 0-14-14Z"/>
+
+    <!-- Index-card ruling -->
+    <path d="M72 151h89m351 0h85M72 341l526 1" stroke="#b6caed" stroke-width="1.7"/>
+    <circle cx="115" cy="121" r="15" fill="#d2e2ff" stroke="#264984" stroke-width="1.7"/>
+    <circle cx="115" cy="121" r="10.5" fill="#112f76"/>
+    <!-- The wire goes under the left edge and comes back through the punch -->
+    <g stroke-linecap="butt">
+    <path d="M70 104C30 103 28 45 69 43c38-2 55 31 51 76" stroke="#bdcfea" stroke-width="14"/>
+    <path d="M70 101C29 98 20 38 62 31c33-6 59 23 52 86" stroke="#102d71" stroke-width="16"/>
+    <path d="M70 100C29 96 22 39 62 32c33-6 58 24 51 85" stroke="#2458ce" stroke-width="10"/>
+    </g>
+    <path d="M37 68C29 23 98 12 110 74m1 6 1 6" stroke="#e5f1ff" stroke-width="3"/>
+    <path d="M41 51c-3 6-4 12-2 22m8 12 3 3" stroke="#729fff" stroke-width="2"/>
+
+    <!-- A little pen drawing on the card -->
+    <g transform="translate(201 110)" stroke="#1546be" stroke-width="2.4">
+      <!-- Books -->
+      <path fill="#fffef9" d="M15 115 12 37l18-1 3 79Z"/>
+      <path d="m14 45 15-1m-15 4 11-1m-9 57 14-1m-12-3h11m-8-42 1 25" stroke-width="1.65"/>
+      <path fill="#1b50ce" d="M34 115 32 17l24-1 2 99Z"/>
+      <path stroke="#fffef9" d="M36 25h16m-16 4h16m-14 73h16m-16 5h16m-11-64h4m-3 6v25" stroke-width="2"/>
+      <path fill="#fffef9" d="M57 115 60 27l13 1-3 87Z"/>
+      <path d="m63 31-1 32m4 36-.5 10" stroke-width="1.5"/>
+      <path fill="#fffef9" d="m72 115 1-93 20 1v92Z"/>
+      <path fill="url(#hatch)" d="M76 29h14v70H76Z" stroke="none"/>
+      <path d="M75 33h15M74 102l17 1m-16 4 12 .5" stroke-width="2"/>
+      <path fill="#fffef9" d="m94 33 17-6 26 82-17 6Z"/>
+      <path d="m98 40 13-4m-12 8 13-4m-6 10 7 22m5 28 12-4m-11 8 12-4" stroke-width="2"/>
+      <!-- Two volumes lying flat -->
+      <path fill="#1b50ce" d="m139 115 .2-14c0-3 1-4 5-4l65 1v17Z"/>
+      <path fill="#fffef9" d="M207 101h-53q-6 4-1 11h54" stroke-width="1.2"/>
+      <path d="M163 105h38m-12 3h12" stroke-width="1.1"/>
+      <path fill="#fffef9" d="m141 96-1-14 58-1q11 5 3 15Z"/>
+      <path d="m142 86 49-1m-40 5h21m23-4v6" stroke-width="1.4"/>
+      <path fill="#1646bd" d="M174 89h9v16l-4-4-4 4Z" stroke-width="1"/>
+      <!-- Plant -->
+      <path fill="#fffef9" d="m218 83 4 32h26l6-32Zm-3-5h41v8h-41Z"/>
+      <path fill="url(#grain)" stroke="none" d="M238 88h13l-5 24h-16Z"/>
+      <path d="m224 91 2 11m8-25c-1-21-13-39-25-43m26 41c-1-29 7-52 14-61m-13 62q6-24 25-30m-30 30q-7-14-22-16"/>
+      <path fill="#1c50cc" d="M226 51q-24-3-26-26 23 2 26 26Zm15-17q-1-23 14-31 4 19-14 31Zm3 23q7-18 27-17-5 17-27 17Zm-21 10q-12 5-24-10 18-4 24 10Z"/>
+      <path fill="#fffef9" d="M234 44q-13-9-9-27 16 7 9 27Z"/>
+      <path d="m208 33 11 11m47 .5-13 7m-2-40-7 16" stroke="#fffef9" stroke-width="1.4"/>
+      <!-- Shelf -->
+      <path fill="#fffef9" d="M2 115q131 2 263 0v7q-121 2-263 0Z"/>
+      <path d="M23 124h220m-212 3 52 .5m78 .5 51-1" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>
