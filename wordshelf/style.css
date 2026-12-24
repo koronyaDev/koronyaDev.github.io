@@ -193,12 +193,13 @@ a:hover { color: #0c3089; text-decoration-thickness: 2px; }
   grid-template-columns: 40% 1fr;
   column-gap: 5%;
   align-items: center;
-  padding-block: clamp(70px, 7.2vw, 108px);
+  padding-block: clamp(52px, min(7.2vw, 8vh), 108px);
 }
 .guide-title { grid-area: 1 / 2; align-self: end; }
 .guide-title .label { color: #dbe8ff; }
-.guide-title h2 { font-size: clamp(1.8rem, 2.55vw, 2.34rem); margin: .4em 0 1em; }
+.guide-title h2 { font-size: clamp(1.8rem, 2.55vw, 2.34rem); margin: .4em 0 .8em; }
 .screen {
+  position: relative;
   grid-area: 1 / 1 / 3 / 2;
   width: min(25vw, 296px);
   margin: auto;
@@ -206,20 +207,73 @@ a:hover { color: #0c3089; text-decoration-thickness: 2px; }
   outline: 2px solid #9faac1;
   border-radius: 14% / 6.8%;
   overflow: hidden;
-  background: #111927;
+  background: #f1f4fd;
 }
-.screen img { width: 100%; height: auto; }
-.steps { list-style: none; padding: 0; align-self: start; }
+/* The shelf is the cover. Every step shares the same frame to keep the page still. */
+.screen img { width: 100%; height: auto; opacity: 1; }
+.screen img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.screen img[aria-hidden="true"] { opacity: 0; }
+.steps { --number-width: 13%; list-style: none; padding: 0; align-self: start; }
 .steps li {
+  position: relative;
   border-top: 1px solid #ffffff70;
-  padding: 28px 0;
-  display: grid;
-  grid-template-columns: 13% 1fr;
+  padding: 25px 0;
 }
 .steps li:last-child { padding-bottom: 0; }
-.steps li > span { font: italic 2rem/1.07 var(--roman); }
 .steps h3 { margin-bottom: 10px; font-size: 1.32rem; letter-spacing: .06em; }
-.steps p { text-wrap: pretty; font-size: .95rem; letter-spacing: .03em; line-height: 1.95; }
+.steps button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--number-width) 1fr;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.steps button:disabled { cursor: default; opacity: 1; -webkit-text-fill-color: currentColor; }
+.steps button:focus-visible { outline-color: white; }
+.steps button::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.steps button span {
+  position: relative;
+  justify-self: start;
+  font: italic 2rem/1.07 var(--roman);
+  letter-spacing: .02em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .steps button span::after {
+    content: "";
+    position: absolute;
+    left: -5%;
+    bottom: -.2em;
+    width: 114%;
+    height: .14em;
+    background: currentColor;
+    opacity: .6;
+    clip-path: polygon(0 85%, 28% 33%, 54% 11%, 76% 2%, 100% 24%, 89% 49%, 55% 59%, 14% 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .steps button:enabled:hover span::after { transform: scaleX(1); }
+}
+.steps p {
+  padding-left: var(--number-width);
+  text-wrap: pretty;
+  font-size: .95rem;
+  letter-spacing: .03em;
+  line-height: 1.95;
+}
+
 .conditions { display: flex; gap: 5%; padding-block: 54px; align-items: baseline; }
 .conditions h2 { font-family: inherit; flex-shrink: 0; font-size: 1rem; }
 .conditions p { color: var(--muted); font-size: .89rem; }
@@ -322,7 +376,7 @@ details strong { color: var(--ink); }
   .guide { grid-template-columns: 36% 1fr; }
   .guide-title h2 { font-size: 2.68vw; }
   .steps li { padding-block: 24px; }
-  .steps li > span { font-size: 1.75rem; }
+  .steps button span { font-size: 1.75rem; }
   .steps h3 { font-size: 1.2rem; }
   .screen { width: 27vw; }
   .support, .contact .wrap, .reading { column-gap: 6%; }
@@ -344,7 +398,7 @@ details strong { color: var(--ink); }
   .pencil { width: 39%; bottom: -.5%; }
   .guide { grid-template-columns: 35% 1fr; gap: 0 6%; }
   .guide-title h2 { font-size: 1.75rem; max-width: 8.5em; }
-  .steps li { grid-template-columns: 14% 1fr; }
+  .steps { --number-width: 14%; }
   .screen { width: 100%; border-width: 5px; }
   .support, .reading { display: block; }
   .support .doc-title { margin-bottom: 54px; }
@@ -383,7 +437,7 @@ details strong { color: var(--ink); }
   .guide-title { text-align: center; }
   .guide-title h2 { font-size: clamp(1.68rem, 7.4vw, 2.125rem); margin: .48em auto 0; }
   .screen { width: min(61vw, 252px); margin: 36px auto 46px; }
-  .steps li { grid-template-columns: 48px 1fr; }
+  .steps { --number-width: 48px; }
   .steps h3 { font-size: 1.15rem; }
   .steps p { font-size: .94rem; }
   .conditions { display: block; padding-block: 38px; }
@@ -417,7 +471,70 @@ details strong { color: var(--ink); }
   .actions { gap: 15px; }
   .actions a { gap: 8px; font-size: .82rem; }
   .actions a:first-child { padding-inline: 12px; }
-  .steps li { grid-template-columns: 40px 1fr; }
-  .steps li > span { font-size: 1.55rem; }
+  .steps { --number-width: 40px; }
+  .steps button span { font-size: 1.55rem; }
   .pencil { width: 33%; bottom: 0; }
+}
+
+/* Keep the three choices together and within reach of the phone preview. */
+@media (max-width: 700px) {
+  .guide.interactive { padding-block: 30px 42px; }
+  .interactive .screen { width: min(55vw, clamp(132px, 24svh, 248px)); margin: 21px auto 23px; }
+  .interactive .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid #ffffff70;
+  }
+  .interactive .steps li { display: contents; }
+  .interactive .steps h3 { margin: 0; grid-row: 1; }
+  .interactive .steps button {
+    display: block;
+    padding: 12px 0 14px;
+    font-size: clamp(.7rem, 3.45vw, 1rem);
+    letter-spacing: 0;
+    text-align: center;
+    border-bottom: 1px solid #ffffff70;
+  }
+  .interactive .steps button::after { display: none; }
+  .interactive .steps button span {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    font-size: 1.5rem;
+  }
+  .interactive .steps button[aria-pressed="true"] {
+    background: #ffffff0f;
+  }
+  .interactive .steps p {
+    grid-area: 2 / 1 / 3 / -1;
+    padding: 18px 0 0;
+    line-height: 1.85;
+  }
+  .interactive .steps li:not(.selected) p { visibility: hidden; }
+  .interactive .steps:not(:has(.selected)) p { display: none; }
+}
+@media (max-width: 700px) and (max-height: 520px) {
+  .interactive .screen { width: min(44vw, 152px); }
+}
+@media (min-width: 701px) and (max-height: 740px) {
+  .screen { position: sticky; top: 20px; max-width: 42svh; }
+}
+
+/* Motion is opt-in. Reading and anchor navigation still work without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  .intro, .sample, .description, .doc-title, .arrive {
+    animation: appear .66s cubic-bezier(.22,.7,.3,1) backwards;
+  }
+  .sample { animation-delay: .08s; }
+  .description { animation-delay: .15s; }
+  .screen img { transition: opacity .38s ease-in-out; }
+  .steps button span::after { transition: transform .24s ease; }
+  .steps button { transition: background-color .2s; }
+  details[open] p { animation: appear .36s ease-out; }
+  .policy section:target { animation: none; }
 }
