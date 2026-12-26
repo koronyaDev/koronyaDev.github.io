@@ -538,3 +538,46 @@ details strong { color: var(--ink); }
   details[open] p { animation: appear .36s ease-out; }
   .policy section:target { animation: none; }
 }
+
+/* The language picker shares the header with the main navigation. */
+.masthead nav { margin-left: auto; }
+.language {
+  margin-left: clamp(18px, 3vw, 46px);
+  background: var(--paper);
+  color: var(--blue);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: 500 .87rem/1.4 system-ui, sans-serif;
+  min-height: 36px;
+}
+html:not(:lang(ja)) body { font-family: system-ui, sans-serif; letter-spacing: 0; line-height: 1.7; }
+html:is(:lang(en),:lang(es)) { --mincho: var(--roman); }
+html:lang(ko) { --mincho: "AppleMyungjo", "Batang", serif; word-break: keep-all; }
+html:not(:lang(ja)) :is(.brand, .label, .hint, .steps h3, .masthead nav a, .foot a, .description p, .doc-title h1) { letter-spacing: 0; }
+html:not(:lang(ja)) .intro h1 { font-size: min(4.62vw, 65px); letter-spacing: -.035em; line-height: 1.28; margin-right: 0; }
+html:lang(ko) .intro h1 { font-size: min(4.2vw, 59px); line-height: 1.5; }
+html:not(:lang(ja)) .description p { line-height: 1.72; text-wrap: pretty; }
+html:not(:lang(ja)) .back .word { letter-spacing: -.02em; }
+html:not(:lang(ja)) .conditions a { white-space: normal; margin-left: 0; }
+html:not(:lang(ja)) .policy p { line-height: 1.8; }
+html:not(:lang(ja)) .privacy .doc-title { gap: 10px; }
+html:not(:lang(ja)) .foot .wrap div { flex-wrap: wrap; justify-content: center; }
+@media(max-width:860px) {
+  .masthead nav { gap: 18px; }
+  .language { margin-left: 16px; }
+  html:not(:lang(ja)) .privacy .doc-title { display: block; }
+}
+@media(max-width:700px) {
+  .masthead .wrap { display: grid; grid-template-columns: 1fr auto; }
+  .masthead nav { grid-area: 2 / 1 / 3 / 3; }
+  .language { margin: 0; max-width: 32vw; }
+  html:lang(es) .brand { font-size: clamp(.87rem, 4vw, 1.14rem); gap: 6px; }
+  html:not(:lang(ja)) .intro h1 { font-size: min(10vw, 56px); }
+  html:lang(ko) .intro h1 { font-size: min(9.15vw, 51px); }
+  html:not(:lang(ja)) .interactive .steps button { height: 100%; padding-inline: 3px; text-wrap: balance; }
+  html:not(:lang(ja)) .description p { text-wrap: balance; }
+  html:not(:lang(ja)) .actions { gap: 10px 18px; }
+  html:not(:lang(ja)) .foot .wrap div { gap: 12px; }
+  html:not(:lang(ja)) .address a { font-size: min(5.8vw,1.45rem); }
+}

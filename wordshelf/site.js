@@ -1,11 +1,13 @@
 function setupDemo(demo) {
+  const copy = typeof messages === "undefined"
+    ? {flip:"めくってみる", reset:"表に戻す", front:"表　bookshelf", back:"裏　本棚"} : messages;
   const hint = demo.querySelector(".hint span");
   const word = document.getElementById("word");
   demo.disabled = false;
   demo.addEventListener("click", () => {
     const flipped = demo.classList.toggle("flipped");
-    hint.textContent = flipped ? "表に戻す" : "めくってみる";
-    word.textContent = flipped ? "裏　本棚" : "表　bookshelf";
+    hint.textContent = flipped ? copy.reset : copy.flip;
+    word.textContent = flipped ? copy.back : copy.front;
   });
 }
 
